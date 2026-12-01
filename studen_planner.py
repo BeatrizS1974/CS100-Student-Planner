@@ -94,6 +94,69 @@ def view_assignments(status="All"):
     # Displays a message if no assignments match the selected status.
     if found == False:
         print("No matching assignments found.")
+# Checks that the user enters a valid number within the allowed range.
+def get_number(prompt, minimum, maximum):
+    while True:
+        number = input(prompt)
+
+        if number.isdigit():
+            number = int(number)
+
+            if minimum <= number <= maximum:
+                return number
+
+        print("Invalid selection. Please try again.")
+        
+def delete_assignment():
+    """Show all assignments with numbers, then remove the one the user picks."""
+    if len(assignments) == 0:
+        print("No assignments to delete.")
+        return
+        
+    view_all_assignments()
+
+    number = get_number("Which assignment number should be deleted? ", 1, len(assignments))
+    # lists start at 0 but the menu starts at 1, so we subtract 1
+    removed = assignments.pop(number - 1)
+    print("Deleted: " + removed["course"] + " - " + removed["assignment_name"])
+
+# Allows the user to search assignments by course, due date, or status.
+def search_assignments():
+    if len(assignments) == 0:
+        print("No assignments to search.")
+        return
+
+    print("1. Search by course")
+    print("2. Search by due date")
+    print("3. Search by completion status")
+
+    choice = input("Select a search option: ")
+
+    if choice == "1":
+        key = "course"
+    elif choice == "2":
+        key = "due_date"
+    elif choice == "3":
+        key = "status"
+    else:
+        print("Invalid search option.")
+        return
+
+    search_value = input("Enter your search value: ").strip()
+    found = False
+
+    # Searches each assignment using the selected dictionary key.
+    for assignment in assignments:
+        if assignment[key].lower() == search_value.lower():
+            found = True
+            print(f"Course: {assignment['course']}")
+            print(f"Assignment: {assignment['assignment_name']}")
+            print(f"Due Date: {assignment['due_date']}")
+            print(f"Status: {assignment['status']}")
+            print("-" * 30)
+
+    if found == False:
+        print("No matching assignments found.")
 
 # Displays the main menu and allows the user to select an option.
 def main():
