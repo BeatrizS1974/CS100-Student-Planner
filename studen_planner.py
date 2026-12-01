@@ -11,6 +11,7 @@ def add_assignments():
         print("Error: All fields are required.")
         return
 
+
     assignments.append({
         "course": course,
         "assignment_name": description,
@@ -33,8 +34,109 @@ def view_all_assignments():
                   a["assignment_name"] + " | due " +
                   a["due_date"] + " | " + a["status"])
 
+# Allows the user to change the completion status of an assignment.
+def update_status():
+    if len(assignments) == 0:
+        print("No assignments to update.")
+        return
 
-# Temporary test lines, delete when the menu is in.
-add_assignments()
-add_assignments()
-view_all_assignments()
+    number = 1
+
+    for assignment in assignments:
+        print(f"{number}. {assignment['course']} - {assignment['assignment_name']}")
+        number += 1
+
+    choice = input("Enter the number of the assignment to update: ")
+
+    # Checks if the user entered a number.
+    if not choice.isdigit():
+        print("Invalid input. Please enter a number.")
+        return
+
+    choice = int(choice)
+
+    # Checks if the assignment number is valid.
+    if choice < 1 or choice > len(assignments):
+        print("Invalid assignment number.")
+        return
+
+    print("1. Pending")
+    print("2. Completed")
+
+    status_choice = input("Select the new status: ")
+
+    # Subtracts 1 because list indexes start at 0.
+    if status_choice == "1":
+        assignments[choice - 1]["status"] = "Pending"
+    elif status_choice == "2":
+        assignments[choice - 1]["status"] = "Completed"
+    else:
+        print("Invalid status selection.")
+        return
+
+    updated_assignment = assignments[choice - 1]
+
+    print(f"{updated_assignment['assignment_name']} has been updated to {updated_assignment['status']}.")
+
+# Displays assignments based on their completion status.
+def view_assignments(status="All"):
+    if len(assignments) == 0:
+        print("No assignments found.")
+        return
+
+    found = False
+
+    for assignment in assignments:
+        if status == "All" or assignment["status"] == status:
+            found = True
+            print(f"Course: {assignment['course']}")
+            print(f"Assignment: {assignment['assignment_name']}")
+            print(f"Due Date: {assignment['due_date']}")
+            print(f"Status: {assignment['status']}")
+            print("-" * 30)
+
+    # Displays a message if no assignments match the selected status.
+    if found == False:
+        print("No matching assignments found.")
+
+# Displays the main menu and allows the user to select an option.
+def main():
+    while True:
+        print("\n================================")
+        print("Student Assignment Scheduler")
+        print("================================")
+        print("1. Add Assignment")
+        print("2. Delete Assignment")
+        print("3. View All Assignments")
+        print("4. View Pending Assignments")
+        print("5. View Completed Assignments")
+        print("6. Search Assignments")
+        print("7. Update Assignment Status")
+        print("8. Exit")
+        print("================================")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            add_assignments()
+        elif choice == "2":
+            delete_assignment()
+        elif choice == "3":
+            view_all_assignments()
+        elif choice == "4":
+            view_assignments("Pending")
+        elif choice == "5":
+            view_assignments("Completed")
+        elif choice == "6":
+            search_assignments()
+        elif choice == "7":
+            update_status()
+        elif choice == "8":
+            print("Thank you for using the Student Assignment Scheduler!")
+            break
+        else:
+            print("Invalid choice. Please select a number from 1 to 8.")
+
+
+
+main()
